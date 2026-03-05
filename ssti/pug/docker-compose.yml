@@ -1,0 +1,6 @@
+services:
+  ssti-pug:
+    build: .
+    ports:
+      - "40004:3000"
+    restart: unless-stopped

@@ -1,0 +1,6 @@
+services:
+  sqli:
+    build: .
+    ports:
+      - "40002:5000"
+    restart: unless-stopped

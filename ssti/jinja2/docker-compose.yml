@@ -1,0 +1,6 @@
+services:
+  ssti-jinja2:
+    build: .
+    ports:
+      - "40003:5000"
+    restart: unless-stopped

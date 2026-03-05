@@ -1,0 +1,8 @@
+misconfig/*
+jwt/*
+csrf/*
+ssrf/*
+idor/*
+path-traversal/*
+prototype-pollution/*
+*.backup
