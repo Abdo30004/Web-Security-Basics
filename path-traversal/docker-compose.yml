@@ -1,0 +1,6 @@
+services:
+  path-traversal:
+    build: .
+    ports:
+      - "40010:5000"
+    restart: unless-stopped

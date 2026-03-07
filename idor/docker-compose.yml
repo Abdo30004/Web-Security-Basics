@@ -1,0 +1,6 @@
+services:
+  idor:
+    build: .
+    ports:
+      - "40011:5000"
+    restart: unless-stopped

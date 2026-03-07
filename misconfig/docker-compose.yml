@@ -1,0 +1,6 @@
+services:
+  misconfig:
+    build: .
+    ports:
+      - "40007:8000"
+    restart: unless-stopped

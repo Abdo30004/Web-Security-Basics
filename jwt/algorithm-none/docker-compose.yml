@@ -1,0 +1,6 @@
+services:
+  jwt-alg-none:
+    build: .
+    ports:
+      - "40005:5000"
+    restart: unless-stopped

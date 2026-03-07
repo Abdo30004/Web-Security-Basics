@@ -11,26 +11,26 @@ include:
   # SSTI - Pug / JavaScript (port 40004)
   - path: ./ssti/pug/docker-compose.yml
 
-  # # JWT - Algorithm None (port 40005)
-  # - path: ./jwt/algorithm-none/docker-compose.yml
+  # JWT - Algorithm None (port 40005)
+  - path: ./jwt/algorithm-none/docker-compose.yml
 
-  # # JWT - Weak Secret (port 40006)
-  # - path: ./jwt/weak-secret/docker-compose.yml
+  # JWT - Weak Secret (port 40006)
+  - path: ./jwt/weak-secret/docker-compose.yml
 
-  # # Misconfig - Swagger Docs Exposed (port 40007)
-  # - path: ./misconfig/docker-compose.yml
+  # Misconfig - Swagger Docs Exposed (port 40007)
+  - path: ./misconfig/docker-compose.yml
+
+  # Path Traversal - File viewer with ../ bypass (port 40010)
+  - path: ./path-traversal/docker-compose.yml
+
+  # IDOR - Insecure Direct Object Reference (port 40011)
+  - path: ./idor/docker-compose.yml
 
   # # CSRF - Bank transfer without CSRF tokens (port 40008)
   # - path: ./csrf/docker-compose.yml
 
   # # SSRF - URL fetcher + internal service (port 40009)
   # - path: ./ssrf/docker-compose.yml
-
-  # # Path Traversal - File viewer with ../ bypass (port 40010)
-  # - path: ./path-traversal/docker-compose.yml
-
-  # # IDOR - Insecure Direct Object Reference (port 40011)
-  # - path: ./idor/docker-compose.yml
 
   # # Prototype Pollution - Node.js deepMerge vulnerability (port 40012)
   # - path: ./prototype-pollution/docker-compose.yml

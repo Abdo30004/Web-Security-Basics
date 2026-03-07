@@ -1,0 +1,6 @@
+services:
+  jwt-weak-secret:
+    build: .
+    ports:
+      - "40006:5000"
+    restart: unless-stopped
