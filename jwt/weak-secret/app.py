@@ -161,7 +161,8 @@ def api_me():
     except jwt.InvalidTokenError as e:
         return jsonify({"error": f"Invalid token: {e}"}), 401
 
-    result = {"user": payload.get("user", "?"), "role": payload.get("role", "?")}
+    user = payload.get("user") or payload.get("sub") or "?"
+    result = {"user": user, "role": payload.get("role", "?")}
     if payload.get("role") == "admin":
         result["flag"] = FLAG
 

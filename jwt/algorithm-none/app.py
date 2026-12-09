@@ -41,11 +41,11 @@ def decode_jwt_insecure(token):
         return None
 
     # Decode header
-    header_b64 = parts[0] + "=" * (4 - len(parts[0]) % 4)
+    header_b64 = parts[0] + "=" * (-len(parts[0]) % 4)
     header = json.loads(base64.urlsafe_b64decode(header_b64))
 
     # Decode payload
-    payload_b64 = parts[1] + "=" * (4 - len(parts[1]) % 4)
+    payload_b64 = parts[1] + "=" * (-len(parts[1]) % 4)
     payload = json.loads(base64.urlsafe_b64decode(payload_b64))
 
     alg = header.get("alg", "HS256")
@@ -194,7 +194,8 @@ def api_me():
     if not payload:
         return jsonify({"error": "Invalid token"}), 401
 
-    result = {"user": payload.get("user", "?"), "role": payload.get("role", "?")}
+    user = payload.get("user") or payload.get("sub") or "?"
+    result = {"user": user, "role": payload.get("role", "?")}
     if payload.get("role") == "admin":
         result["flag"] = FLAG
 

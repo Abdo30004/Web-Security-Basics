@@ -62,7 +62,7 @@ app.get("/hint", (req, res) => {
     <h1>&#x1f4a1; SSTI Challenge - Hint <span class="tag">Pug</span></h1>
     <div class="hint">
       <strong>Hint:</strong> The server uses the Pug (Jade) template engine. Try injecting Pug syntax!<br>
-      <strong>Try:</strong> <code>#{7*7}</code> or <code>#{require('child_process').execSync('id')}</code>
+      <strong>Try:</strong> <code>#{7*7}</code> or <code>#{process.mainModule.require('child_process').execSync('id').toString()}</code>
     </div>
     <p><a href="/">&larr; Back to challenge</a></p>
   </div>
